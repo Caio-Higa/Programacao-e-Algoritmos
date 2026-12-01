@@ -425,50 +425,88 @@ classe = int;
 #Lista de Perícias
 #Lista de Perícias
 pericias = [
-    {"codigo" : 1,"Nome" : "Acrobacia", "Valor" : 0},
-    {"codigo" : 2,"Nome" : "Adestramento", "Valor" : 0}, 
-    {"codigo" : 3,"Nome" : "Artes", "Valor" : 0}, 
-    {"codigo" : 4,"Nome" : "Atletismo", "Valor" : 0}, 
-    {"codigo" : 5,"Nome" : "Atualidades", "Valor" : 0}, 
-    {"codigo" : 6,"Nome" : "Ciências", "Valor" : 0}, 
-    {"codigo" : 7,"Nome" : "Crime", "Valor" : 0}, 
-    {"codigo" : 8,"Nome" : "Diplomacia", "Valor" : 0}, 
-    {"codigo" : 9,"Nome" : "Enganação", "Valor" : 0}, 
-    {"codigo" : 10,"Nome" : "Fortitude", "Valor" : 0}, 
-    {"codigo" : 11,"Nome" : "Furtividade", "Valor" : 0}, 
-    {"codigo" : 12,"Nome" : "Iniciativa", "Valor" : 0},
-    {"codigo" : 13,"Nome" : "Luta", "Valor" : 0}, 
-    {"codigo" : 14,"Nome" : "Medicina", "Valor" : 0}, 
-    {"codigo" : 15,"Nome" : "Ocultismo", "Valor" : 0}, 
-    {"codigo" : 16,"Nome" : "Percepção", "Valor" : 0}, 
-    {"codigo" : 17,"Nome" : "Pilotagem", "Valor" : 0}, 
-    {"codigo" : 18,"Nome" : "Pontaria", "Valor" : 0}, 
-    {"codigo" : 19,"Nome" : "Profissão", "Valor" : 0}, 
-    {"codigo" : 20,"Nome" : "Reflexos", "Valor" : 0}, 
-    {"codigo" : 21,"Nome" : "Religião", "Valor" : 0}, 
-    {"codigo" : 22,"Nome" : "Sobrevivência", "Valor" : 0}, 
-    {"codigo" : 23,"Nome" : "Tática", "Valor" : 0}, 
-    {"codigo" : 24,"Nome" : "Tecnologia", "Valor" : 0}, 
-    {"codigo" : 25,"Nome" : "Vontade", "Valor" : 0}
+    {"codigo": 0, "Nome": "Acrobacia", "Valor": 0},
+    {"codigo": 1, "Nome": "Adestramento", "Valor": 0},
+    {"codigo": 2, "Nome": "Artes", "Valor": 0},
+    {"codigo": 3, "Nome": "Atletismo", "Valor": 0},
+    {"codigo": 4, "Nome": "Atualidades", "Valor": 0},
+    {"codigo": 5, "Nome": "Ciências", "Valor": 0},
+    {"codigo": 6, "Nome": "Crime", "Valor": 0},
+    {"codigo": 7, "Nome": "Diplomacia", "Valor": 0},
+    {"codigo": 8, "Nome": "Enganação", "Valor": 0},
+    {"codigo": 9, "Nome": "Fortitude", "Valor": 0},
+    {"codigo": 10, "Nome": "Furtividade", "Valor": 0},
+    {"codigo": 11, "Nome": "Iniciativa", "Valor": 0},
+    {"codigo": 12, "Nome": "Intimidação", "Valor": 0},
+    {"codigo": 13, "Nome": "Intuição", "Valor": 0},
+    {"codigo": 14, "Nome": "Investigação", "Valor": 0},
+    {"codigo": 15, "Nome": "Luta", "Valor": 0},
+    {"codigo": 16, "Nome": "Medicina", "Valor": 0},
+    {"codigo": 17, "Nome": "Ocultismo", "Valor": 0},
+    {"codigo": 18, "Nome": "Percepção", "Valor": 0},
+    {"codigo": 19, "Nome": "Pilotagem", "Valor": 0},
+    {"codigo": 20, "Nome": "Pontaria", "Valor": 0},
+    {"codigo": 21, "Nome": "Profissão", "Valor": 0},
+    {"codigo": 22, "Nome": "Reflexos", "Valor": 0},
+    {"codigo": 23, "Nome": "Religião", "Valor": 0},
+    {"codigo": 24, "Nome": "Sobrevivência", "Valor": 0},
+    {"codigo": 25, "Nome": "Tática", "Valor": 0},
+    {"codigo": 26, "Nome": "Tecnologia", "Valor": 0},
+    {"codigo": 27, "Nome": "Vontade", "Valor": 0}
 ];
 pontosPericias = str;
 
-#Seleção de origem
-print("");
-for i, origem in enumerate(listaOrigens, start=1):
-    print(f" {i} - {origem["Nome"]} ");
-
-print("");
-origem = int(input("Digite o número da origem desejada: "));
-
 while True:
+    
+    print("")
+    for i, origem in enumerate(listaOrigens, start=1):
+        print(f" {i} - {origem['Nome']} ");
+
+    print("")
+    origem = int(input("Digite o número da origem desejada: "))
+    origemEscolhida = listaOrigens[origem - 1]
+
     if origem >= 1 and origem <= len(listaOrigens):
         print("")
         print("Origem selecionada: ", listaOrigens[origem - 1]["Nome"])
-        break;
+        print("")
+        print(f"Descrição: {origemEscolhida['Descrição']}")
+
+        print("")
+        print("Perícias:")
+        for i in range(1, 3):
+            pericia = origemEscolhida[f"Pericia_{i}"]
+
+            if pericia != "":
+                print(f"- {pericia}")
+
+        print("\nHabilidade:")
+        print(origemEscolhida["Habilidade"])
+
+        confirmacao = input("\nDeseja confirmar essa origem? (S/N): ").upper()
+
+        if confirmacao == "S":
+            print("Origem confirmada!")
+            break;
+        
+        else:
+            print("Selecione outra origem.")
+            continue;
+        
 
     else:
         origem = int(input("Origem não encontrada, digite novamente: "));
+
+#Adição da pericia de origem a lista de pericias
+for i in range(1, 3):
+    nomePericia = origemEscolhida[f"Pericia_{i}"]
+
+    if nomePericia != "":
+        for pericia in pericias:
+            if pericia["Nome"] == nomePericia:
+                pericia["Valor"] = 5
+                break
+            
 
 #Seleção de classes
 print("");
@@ -614,6 +652,7 @@ if classe == 3:
      pontosDeterminação = pontosDeterminação + ((5 + atributosTotais[3]) * (nivelPersonagem - 1));
 
 #Sistema de perícias.
+
 if classe == 1:
     pontosPericias = 1 + atributosTotais[2];
 
@@ -621,28 +660,54 @@ if classe == 1:
     print("")
     escolha1 = int(input("Perícias escolhida: "))
     if escolha1 == 1:
-        pericias[12]["Valor"] = 5;
+        if pericias[15]["Valor"] == 5:
+            pontosPericias += 1;
+
+        else:
+            pericias[15]["Valor"] = 5;
 
     elif escolha1 == 2: 
-        pericias[17]["Valor"] = 5;
+        if pericias[20]["Valor"] == 5:
+            pontosPericias += 1;
+
+        else:
+            pericias[20]["Valor"] = 5;
 
     print("")
     print("Escolha uma perícias: [1] Fortitude ou [2] Reflexos")
     print("")
     escolha2 = int(input("Perícias escolhida: "))
     if escolha2 == 1:
-        pericias[9]["Valor"] = 5;
+        if pericias[9]["Valor"] == 5:
+            pontosPericias += 1;
+
+        else:
+            pericias[9]["Valor"] = 5;
 
     elif escolha2 == 2: 
-        pericias[19]["Valor"] = 5;
+        if pericias[22]["Valor"] == 5:
+            pontosPericias += 1;
+
+        else:
+            pericias[22]["Valor"] = 5;
 
 if classe == 2:
     pontosPericias = 7 + atributosTotais[2];
 
 if classe == 3:
     pontosPericias = 3 + atributosTotais[2]
-    pericias[14]["Valor"] = 5
-    pericias[24]["Valor"] = 5;
+
+    if pericias[17]["Valor"] == 5:
+        pontosPericias += 1;
+
+    else:
+        pericias[17]["Valor"] = 5
+
+    if pericias[27]["Valor"] == 5:
+        pontosPericias += 1;
+
+    else:
+        pericias[27]["Valor"] = 5;
 
 while pontosPericias > 0:
     print("")
