@@ -16,7 +16,406 @@ pontosDeterminação = int;
 nivelPersonagem = 0;
 
 #Lista de Origens
-listaOrigens = ["Artista", "Atleta", "Cientista Forense", "Criminoso", "Desgarrado", "Dublê"];
+listaOrigens = [
+    {
+        "codigo": 0,
+        "Nome": "Acadêmico",
+        "Descrição": "Você era um pesquisador ou professor universitário. Seus estudos acabaram envolvendo assuntos misteriosos e chamaram a atenção da Ordo Realitas.",
+        "Pericia_1": "Ciências",
+        "Pericia_2": "Investigação",
+        "Habilidade": "Saber é Poder: Quando faz um teste usando Intelecto, pode gastar 2 PE para receber +5 no teste."
+    },
+    {
+        "codigo": 1,
+        "Nome": "Agente de Saúde",
+        "Descrição": "Você era um profissional da saúde, como enfermeiro, farmacêutico, médico, psicólogo ou socorrista, treinado no atendimento e cuidado de pessoas.",
+        "Pericia_1": "Intuição",
+        "Pericia_2": "Medicina",
+        "Habilidade": "Técnica Medicinal: Sempre que cura um personagem, adiciona seu Intelecto ao total de PV curados."
+    },
+    {
+        "codigo": 2, 
+        "Nome": "Amigo dos Animais",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 3,
+        "Nome": "Amnésico",
+        "Descrição": "Você perdeu a maior parte da memória. Sua amnésia pode ter sido causada por um trauma paranormal ou ritual. Atualmente, a Ordem é sua única família.",
+        "Pericia_1": "",
+        "Pericia_2": "",
+        "Habilidade": "Vislumbres do Passado: Uma vez por sessão, pode fazer um teste de Intelecto (DT 10) para reconhecer pessoas ou lugares familiares. Se passar, recebe 1d4 PE temporários e pode obter uma informação útil, a critério do mestre."
+    },
+    {
+        "codigo": 4,
+        "Nome": "Artista",
+        "Descrição": "Você era ator, músico, escritor, dançarino ou influenciador. Seu trabalho pode ter sido inspirado por experiências paranormais.",
+        "Pericia_1": "Artes",
+        "Pericia_2": "Enganação",
+        "Habilidade": "Magnum Opus: Uma vez por missão, pode fazer um personagem envolvido em uma cena de interação reconhecer você. Recebe +5 em testes de Presença e perícias baseadas em Presença contra ele."
+    },
+    {
+        "codigo": 5, 
+        "Nome": "Astronauta",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 6,
+        "Nome": "Atleta",
+        "Descrição": "Você competia em um esporte individual ou coletivo. Seu desempenho pode ter relação com influências paranormais ou experiências durante competições.",
+        "Pericia_1": "Acrobacia",
+        "Pericia_2": "Atletismo",
+        "Habilidade": "110%: Quando faz um teste de perícia usando Força ou Agilidade, exceto Luta e Pontaria, pode gastar 2 PE para receber +5."
+    },
+    {
+        "codigo": 7,
+        "Nome": "Chef",
+        "Descrição": "Você era um cozinheiro amador ou profissional, trabalhando em restaurantes ou preparando refeições para familiares e amigos.",
+        "Pericia_1": "Fortitude",
+        "Pericia_2": "Profissão (cozinheiro)",
+        "Habilidade": "Ingrediente Secreto: Em cenas de interlúdio, pode cozinhar um prato especial. Você e os membros do grupo que se alimentarem recebem os benefícios de dois pratos."
+    },
+    {
+        "codigo": 8, 
+        "Nome": "Chef do Outro Lado",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 9, 
+        "Nome": "Cientista Forense",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 10, 
+        "Nome": "Colegial",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 11, 
+        "Nome": "Cosplayer",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 12,
+        "Nome": "Criminoso",
+        "Descrição": "Você vivia uma vida fora da lei, desde pequenos furtos até a participação em organizações criminosas. Seus talentos chamaram a atenção da Ordem.",
+        "Pericia_1": "Crime",
+        "Pericia_2": "Furtividade",
+        "Habilidade": "O Crime Compensa: No final de uma missão, escolha um item encontrado nela. Na próxima missão, pode incluí-lo no inventário sem ocupar espaço no limite de itens por patente."
+    },
+    {
+        "codigo": 13,
+        "Nome": "Cultista Arrependido",
+        "Descrição": "Você fez parte de um culto paranormal, mas algo abriu seus olhos. Agora luta contra o Outro Lado, embora ainda carregue marcas de seu passado.",
+        "Pericia_1": "Ocultismo",
+        "Pericia_2": "Religião",
+        "Habilidade": "Traços do Outro Lado: Possui um poder paranormal à sua escolha, mas começa o jogo com metade da Sanidade normal para sua classe."
+    },
+    {
+        "codigo": 14,
+        "Nome": "Desgarrado",
+        "Descrição": "Você vivia afastado das normas da sociedade, podendo ser um eremita, alguém em situação de rua ou uma pessoa que abandonou sua rotina após descobrir o paranormal.",
+        "Pericia_1": "Fortitude",
+        "Pericia_2": "Sobrevivência",
+        "Habilidade": "Calejado: Recebe +1 PV para cada 5% de NEX."
+    },
+    {
+        "codigo": 15, 
+        "Nome": "Diplomata",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 16, 
+        "Nome": "Dublê",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 17,
+        "Nome": "Engenheiro",
+        "Descrição": "Você trabalhava colocando teorias em prática, como engenheiro profissional ou inventor. Suas criações podem ter despertado o interesse da Ordem.",
+        "Pericia_1": "Profissão",
+        "Pericia_2": "Tecnologia",
+        "Habilidade": "Ferramentas Favoritas: Um item à sua escolha, exceto armas, conta como uma categoria abaixo."
+    },
+    {"codigo": 18, "Nome": "Escritor"},
+    {
+        "codigo": 19,
+        "Nome": "Executivo",
+        "Descrição": "Você trabalhava em uma grande empresa, banco ou corporação, lidando com administração, advocacia, contabilidade ou burocracia. Sua vida mudou após descobrir algo que não deveria.",
+        "Pericia_1": "Diplomacia",
+        "Pericia_2": "Profissão",
+        "Habilidade": "Processo Otimizado: Ao fazer um teste de perícia durante um teste estendido ou revisar documentos físicos ou digitais, pode gastar 2 PE para receber +5."
+    },
+    {
+        "codigo": 20, 
+        "Nome": "Explorador",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 21, 
+        "Nome": "Experimento",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 22, 
+        "Nome": "Fanático por Criaturas",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 23, 
+        "Nome": "Fotógrafo",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 24, 
+        "Nome": "Gaudério Abutre",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 25, 
+        "Nome": "Ginasta",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 26,
+        "Nome": "Investigador",
+        "Descrição": "Você era investigador do governo ou particular, como perito forense, policial federal ou detetive. Suas habilidades de resolução de mistérios chamaram a atenção da Ordem.",
+        "Pericia_1": "Investigação",
+        "Pericia_2": "Percepção",
+        "Habilidade": "Faro para Pistas: Uma vez por cena, quando fizer um teste para procurar pistas, pode gastar 1 PE para receber +5."
+    },
+    {
+        "codigo": 27, 
+        "Nome": "Inventor Paranormal",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 28, 
+        "Nome": "Jornalista",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 29, 
+        "Nome": "Jovem Místico",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 30, 
+        "Nome": "Legista do Turno da Noite",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 31,
+        "Nome": "Lutador",
+        "Descrição": "Você praticava artes marciais, esportes de luta ou aprendeu a brigar nas ruas. Sua capacidade de combate chamou a atenção da Ordem.",
+        "Pericia_1": "Luta",
+        "Pericia_2": "Reflexos",
+        "Habilidade": "Mão Pesada: Recebe +2 em rolagens de dano com ataques corpo a corpo."
+    },
+    {
+        "codigo": 32,
+        "Nome": "Magnata",
+        "Descrição": "Você possui muito dinheiro ou patrimônio, seja por herança, negócios ou outras circunstâncias. Decidiu utilizar sua riqueza para uma causa maior.",
+        "Pericia_1": "Diplomacia",
+        "Pericia_2": "Pilotagem",
+        "Habilidade": "Patrocinador da Ordem: Seu limite de crédito é sempre considerado um acima do atual."
+    },
+    {
+        "codigo": 33, 
+        "Nome": "Mateiro",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 34,
+        "Nome": "Mercenário",
+        "Descrição": "Você era um soldado de aluguel, trabalhando sozinho ou para organizações que oferecem serviços militares. Sua experiência acabou envolvendo você com o paranormal.",
+        "Pericia_1": "Iniciativa",
+        "Pericia_2": "Intimidação",
+        "Habilidade": "Posição de Combate: No primeiro turno de cada cena de ação, pode gastar 2 PE para receber uma ação de movimento adicional."
+    },
+    {
+        "codigo": 35, 
+        "Nome": "Mergulhador",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 36,
+        "Nome": "Militar",
+        "Descrição": "Você serviu em uma força militar, como o exército ou a marinha, desenvolvendo experiência e treinamento com armas de fogo.",
+        "Pericia_1": "Pontaria",
+        "Pericia_2": "Tática",
+        "Habilidade": "Para Bellum: Recebe +2 em rolagens de dano com armas de fogo."
+    },
+    {
+        "codigo": 37, 
+        "Nome": "Motorista",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 38, 
+        "Nome": "Nerd Entusiasta",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 39,
+        "Nome": "Operário",
+        "Descrição": "Você trabalhava em atividades braçais, como construção, indústria ou operação de máquinas. Sua rotina foi confrontada pelo paranormal.",
+        "Pericia_1": "Fortitude",
+        "Pericia_2": "Profissão",
+        "Habilidade": "Ferramenta de Trabalho: Escolha uma arma simples ou tática que poderia ser utilizada como ferramenta de sua profissão. Você sabe usá-la e recebe +1 em testes de ataque, rolagens de dano e margem de ameaça com ela."
+    },
+    {
+        "codigo": 40,
+        "Nome": "Policial",
+        "Descrição": "Você fez parte de uma força de segurança pública, civil ou militar. Durante uma patrulha ou ocorrência, encontrou um caso paranormal e sobreviveu.",
+        "Pericia_1": "Percepção",
+        "Pericia_2": "Pontaria",
+        "Habilidade": "Patrulha: Recebe +2 em Defesa."
+    },
+    {
+        "codigo": 41, 
+        "Nome": "Professor",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 42, 
+        "Nome": "Profetizado",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 43, 
+        "Nome": "Psicólogo",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 44,
+        "Nome": "Religioso",
+        "Descrição": "Você é devoto ou sacerdote de uma fé e dedica sua vida a auxiliar pessoas com problemas espirituais. Seu contato com o paranormal levou ao recrutamento pela Ordem.",
+        "Pericia_1": "Religião",
+        "Pericia_2": "Vontade",
+        "Habilidade": "Acalentar: Recebe +5 em testes de Religião para acalmar. Quando acalma uma pessoa, ela recupera Sanidade igual a 1d6 + sua Presença."
+    },
+    {
+        "codigo": 45, 
+        "Nome": "Repórter Investigativo",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 46, 
+        "Nome": "Revoltado",
+        "Pericia_1" : "",
+        "Pericia_2" : "",
+        "Habilidade": ""
+    },
+    {
+        "codigo": 47,
+        "Nome": "Servidor Público",
+        "Descrição": "Você trabalhava em um órgão governamental, lidando com burocracia e atendimento ao público. Sua rotina mudou após descobrir atividades paranormais envolvendo representantes do governo.",
+        "Pericia_1": "Intuição",
+        "Pericia_2": "Vontade",
+        "Habilidade": "Espírito Cívico: Sempre que faz um teste para ajudar, pode gastar 1 PE para aumentar o bônus concedido em +2."
+    },
+    {
+        "codigo": 48,
+        "Nome": "T.I.",
+        "Descrição": "Você era programador, engenheiro de software ou profissional de tecnologia da informação. Seu conhecimento sobre sistemas informatizados chamou a atenção da Ordem.",
+        "Pericia_1": "Investigação",
+        "Pericia_2": "Tecnologia",
+        "Habilidade": "Motor de Busca: A critério do mestre, quando tiver acesso à internet, pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Tecnologia."
+    },
+    {
+        "codigo": 49,
+        "Nome": "Teórico da Conspiração",
+        "Descrição": "Você investigava teorias conspiratórias e acreditava conhecer os segredos escondidos da humanidade. Suas pesquisas acabaram encontrando o paranormal.",
+        "Pericia_1": "Investigação",
+        "Pericia_2": "Ocultismo",
+        "Habilidade": "Eu Já Sabia: Recebe resistência a dano mental igual ao seu Intelecto."
+    },
+    {
+        "codigo": 50,
+        "Nome": "Trabalhador Rural",
+        "Descrição": "Você trabalhava no campo ou em áreas isoladas, como fazendeiro, pescador, biólogo ou veterinário. Desenvolveu familiaridade com a natureza e os animais.",
+        "Pericia_1": "Adestramento",
+        "Pericia_2": "Sobrevivência",
+        "Habilidade": "Desbravador: Quando faz um teste de Adestramento ou Sobrevivência, pode gastar 2 PE para receber +5. Além disso, não sofre penalidade em deslocamento por terreno difícil."
+    },
+    {
+        "codigo": 51,
+        "Nome": "Trambiqueiro",
+        "Descrição": "Você vivia de pequenos golpes, jogatina ilegal e falcatruas. Após enganar a pessoa errada, acabou trabalhando para a Ordem.",
+        "Pericia_1": "Crime",
+        "Pericia_2": "Enganação",
+        "Habilidade": "Impostor: Uma vez por cena, pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Enganação."
+    },
+    {
+        "codigo": 52,
+        "Nome": "Universitário",
+        "Descrição": "Você era estudante de faculdade e, durante sua rotina acadêmica, acabou descobrindo algo paranormal que levou ao seu recrutamento pela Ordem.",
+        "Pericia_1": "Atualidades",
+        "Pericia_2": "Investigação",
+        "Habilidade": "Dedicação: Recebe +1 PE e mais 1 PE adicional a cada NEX ímpar. Seu limite de PE por turno também aumenta em 1."
+    },
+    {
+        "codigo": 53,
+        "Nome": "Vítima",
+        "Descrição": "Você encontrou o paranormal em algum momento da vida e passou por uma experiência traumática. Em vez de desistir, decidiu lutar para impedir que outras pessoas sofram o mesmo.",
+        "Pericia_1": "Reflexos",
+        "Pericia_2": "Vontade",
+        "Habilidade": "Cicatrizes Psicológicas: Recebe +1 de Sanidade para cada 5% de NEX."
+    }
+];
 origem = int;
 
 #Lista de Classes
@@ -56,16 +455,16 @@ pontosPericias = str;
 
 #Seleção de origem
 print("");
-for i, origens in enumerate (listaOrigens, start=1):
-    print(i, origens);
+for i, origem in enumerate(listaOrigens, start=1):
+    print(f" {i} - {origem["Nome"]} ");
 
 print("");
 origem = int(input("Digite o número da origem desejada: "));
 
 while True:
-    if origem <= 6 and origem >= 1:
+    if origem >= 1 and origem <= len(listaOrigens):
         print("")
-        print("Origem selecionada: ", listaOrigens[origem - 1])
+        print("Origem selecionada: ", listaOrigens[origem - 1]["Nome"])
         break;
 
     else:
@@ -248,7 +647,7 @@ if classe == 3:
 while pontosPericias > 0:
     print("")
     for i, pericia in enumerate(pericias, start=1):
-        print(f"| {pericia["Nome"]:17} {pericia["Valor"]:>3} |");
+        print(f"| {pericia["Nome"]:17} - {pericia["Valor"]:>3} |");
 
     print("");
     print("Pontos disponíveis: ", pontosPericias);
