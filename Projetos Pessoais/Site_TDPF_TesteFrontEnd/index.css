@@ -1,0 +1,16 @@
+body{
+    color: purple;
+    background-color: lightgray;
+}
+
+ul{
+    display:grid;
+    justify-content: space-evenly;
+    list-style-type: none;
+    align-items: center;
+}
+
+a{
+    color: purple;
+    text-decoration: none;
+}
