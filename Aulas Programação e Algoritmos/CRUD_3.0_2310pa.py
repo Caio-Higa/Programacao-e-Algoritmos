@@ -1085,7 +1085,7 @@ print("");
 while True:
     nivelPersonagem = int(input("Digite o nível do seu personagem: "));
 
-    if (type(nivelPersonagem) != 0):
+    if (type(nivelPersonagem) == int) and nivelPersonagem > 0:
         print("Nível aceito.")
         print("")
         nexPersonagem = nivelPersonagem * 5
