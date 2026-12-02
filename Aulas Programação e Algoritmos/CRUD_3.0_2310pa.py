@@ -1,6 +1,9 @@
 #Ideia dessa versão: adicionar o sistema de perícias e adicionar a evolução de ficha, com habilidades, rituais, itens e patentes, criar uma versão automatizada disso tudo. 
 #TENTAR usar dicionários.
 
+#Módulo de escrita.
+import textwrap
+
 #Nome de Jogador e Personagem
 nomeJogador = str(input("Digite o seu nome: "))
 nomePersonagem = str(input("Digite o nome do seu personagem: "))
@@ -423,7 +426,6 @@ listaClasses = ["Combatente", "Especialista", "Ocultista"];
 classe = int;
 
 #Lista de Perícias
-#Lista de Perícias
 pericias = [
     {"codigo": 0, "Nome": "Acrobacia", "Valor": 0},
     {"codigo": 1, "Nome": "Adestramento", "Valor": 0},
@@ -456,6 +458,455 @@ pericias = [
 ];
 pontosPericias = str;
 
+#Habilidades de Classes
+habilidadesCombatente = [
+    {
+        "codigo": 0, 
+        "Nome": "Ataque Especial", 
+        "Descrição": """Quando faz um ataque, você pode gastar 2 PE para 
+                    receber +5 no teste de ataque ou na rolagem de dano.
+                    Conforme avança de NEX, você pode gastar +1 PE
+                    para receber mais bônus de +5 (veja a Tabela 1.3).
+                    Você pode aplicar cada bônus de +5 em ataque ou
+                    dano. Por exemplo, em NEX 55%, você pode gastar
+                    4 PE para receber +5 no teste de ataque e +10 na
+                    rolagem de dano."""
+    },
+    {
+        "codigo": 1, 
+        "Nome": "Habilidade de Trilha", 
+        "Descrição": """Em NEX 10% você escolhe uma das trilhas de combatente e recebe o primeiro
+                    poder da trilha escolhida. Você recebe um novo poder da trilha escolhida em NEX 40%, 65% e 99%. Veja a
+                    descrição das trilhas nas páginas 26 e 27."""
+    },
+    {
+        "codigo": 2, 
+        "Nome": "Poder de Combatente", 
+        "Descrição": """Em NEX 15%, você recebe um poder de combatente à sua escolha. Você recebe um
+                    novo poder de combatente em NEX 30% e a cada 15% de NEX subsequentes, conforme indicado na tabela.
+                    Veja a lista de poderes a seguir."""
+    },
+    {
+        "codigo": 3, 
+        "Nome": "Aumento de Atributo", 
+        "Descrição": """Em NEX 20%, e novamente
+                    em NEX 50%, 80% e 95%, aumente um atributo a sua
+                    escolha em +1. Você não pode aumentar um atributo
+                    além de 5 desta forma."""
+    },
+    {
+        "codigo": 4, 
+        "Nome": "Grau de Treinamento", 
+        "Descrição": """Em NEX 35%, e novamente
+                    em NEX 70%, escolha um número de perícias treinadas igual a 2 + Int. Seu grau de treinamento nessas
+                    perícias aumenta em um (de treinado para veterano
+                    ou de veterano para expert)."""
+    },
+    {
+        "codigo": 5, 
+        "Nome": "Versatilidade", 
+        "Descrição": """Em NEX 50%, escolha entre receber
+                    um poder de combatente ou o primeiro poder de uma
+                    trilha de combatente que não a sua."""
+    }
+];
+
+habilidadesEspecialista = [
+    {
+        "codigo": 0, 
+        "Nome": "Eclético", 
+        "Descrição": """Quando faz um teste de uma
+                    perícia, você pode gastar 2 PE para receber
+                    os benefícios de ser treinado nesta perícia."""
+    },
+    {
+        "codigo": 1, 
+        "Nome": "Perito", 
+        "Descrição": """Escolha duas perícias nas quais você é treinado (exceto Luta e Pontaria). Quando faz um teste
+                        de uma dessas perícias, você pode gastar 2 PE para
+                        somar +1d6 no resultado do teste. Conforme avança
+                        de NEX, você pode gastar +1 PE para aumentar o dado
+                        de bônus (veja a Tabela 1.4). Por exemplo, em NEX
+                        55%, pode gastar 4 PE para receber +1d10 no teste."""
+    },
+    {
+        "codigo": 2, 
+        "Nome": "Habilidade de Trilha", 
+        "Descrição": """Em NEX 10% você escolhe
+                    uma das trilhas de especialista disponíveis e recebe o
+                    primeiro poder da trilha escolhida. Você recebe um
+                    novo poder da trilha escolhida respectivamente em
+                    NEX 40%, 65% e 99%. Veja a descrição das trilhas nas
+                    páginas 30 e 31."""
+    },
+    {
+        "codigo": 3, 
+        "Nome": "Poder de Especialista", 
+        "Descrição": """ Em NEX 15%, você recebe
+                    um poder de especialista à sua escolha. Você recebe
+                    um novo poder de especialista em NEX 30% e a cada
+                    15% de NEX subsequentes, conforme indicado na
+                    tabela. Veja a lista de poderes a seguir."""
+    },
+    {
+        "codigo": 4, 
+        "Nome": "Aumento de Atributo", 
+        "Descrição": """Em NEX 20%, e novamente
+                    em NEX 50%, 80% e 95%, aumente um atributo a sua
+                    escolha em +1. Você não pode aumentar um atributo
+                    além de 5 desta forma."""
+    },
+    {
+        "codigo": 5, 
+        "Nome": "Grau de Treinamento", 
+        "Descrição": """Em NEX 35%, e novamente
+                    em NEX 70%, escolha um número de perícias treinadas igual a 5 + Int. Seu grau de treinamento nessas
+                    perícias aumenta em um (de treinado para veterano
+                    ou de veterano para expert)."""
+    },
+    {
+        "codigo": 6, 
+        "Nome": "Engenhosidade", 
+        "Descrição": """Em NEX 40%, quando usa sua
+                    habilidade Eclético, você pode gastar 2 PE adicionais
+                    para receber os benefícios de ser veterano na perícia.
+                    Em NEX 75%, pode gastar 4 PE adicionais para receber
+                    os benefícios de ser expert na perícia."""
+    },
+    {
+        "codigo": 7, 
+        "Nome": "Versatilidade", 
+        "Descrição": """Em NEX 50%, escolha entre receber
+                    um poder de especialista ou o primeiro poder de uma
+                    trilha de especialista que não a sua."""
+    }
+];
+
+habilidadesOcultista = [
+    {
+        "codigo": 0, 
+        "Nome": "Escolhido pelo Outro Lado", 
+        "Descrição": """Você teve uma
+                    experiência paranormal e foi marcado pelo Outro
+                    Lado, absorvendo o conhecimento e poder necessários
+                    para realizar rituais. Você pode lançar rituais de 1º
+                    círculo. À medida que aumenta seu NEX, pode lançar
+                    rituais de círculos maiores (2º círculo em NEX 25%, 
+                    3º círculo em NEX 55% e 4º círculo em NEX 85%).
+                    Você começa com três rituais de 1º círculo. Sempre
+                    que avança de NEX, aprende um ritual de qualquer
+                    círculo que possa lançar. Esses rituais não contam no
+                    seu limite de rituais conhecidos. Veja o Capítulo 5
+                    para as regras de rituais."""
+    },
+    {
+        "codigo": 1, 
+        "Nome": "Habilidade de Trilha", 
+        "Descrição": """Em NEX 10% você escolhe
+                    uma das trilhas de ocultista disponíveis e recebe o
+                    primeiro poder da trilha escolhida. Você recebe um
+                    novo poder da trilha escolhida respectivamente em
+                    NEX 40%, 65% e 99%. Veja a descrição das trilhas nas
+                    páginas 34 e 35."""
+    },
+    {
+        "codigo": 2, 
+        "Nome": "Poder de Ocultista", 
+        "Descrição": """Em NEX 15%, você recebe
+                    um poder de ocultista à sua escolha. Você recebe
+                    um novo poder de ocultista em NEX 30% e a cada
+                    15% de NEX subsequentes, conforme indicado na
+                    tabela. Veja a lista de poderes a seguir."""
+    },
+    {
+        "codigo": 3, 
+        "Nome": "Aumento de Atributo", 
+        "Descrição": """Em NEX 20%, e novamente
+                    em NEX 50%, 80% e 95%, aumente um atributo a sua
+                    escolha em +1. Você não pode aumentar um atributo
+                    além de 5 desta forma."""
+    },
+    {
+        "codigo": 4, 
+        "Nome": "Grau de Treinamento", 
+        "Descrição": """Em NEX 35%, e novamente
+                        em NEX 70%, escolha um número de perícias treinadas igual a 3 + Int. 
+                        Seu grau de treinamento nessas
+                        perícias aumenta em um (de treinado para veterano
+                        ou de veterano para expert)."""
+    },
+    {
+        "codigo": 5, 
+        "Nome": "Versatilidade", 
+        "Descrição": """Em NEX 50%, escolha entre receber
+                        um poder de ocultista ou o primeiro poder de uma
+                        trilha de ocultista que não a sua."""
+    }
+];
+
+#Poderes de Classes e Gerais
+PoderesCombatente = [
+    {
+        "Codigo": "0",
+        "Nome": "Armamento Pesado",
+        "Descrição": "Você recebe proficiência com armas pesadas. Pré-requisito: For 2."
+    },
+    {
+        "Codigo": "1",
+        "Nome": "Artista Marcial",
+        "Descrição": "Seus ataques desarmados causam 1d6 pontos de dano, podem causar dano letal e contam como armas ágeis. Em NEX 35%, o dano aumenta para 1d8 e, em NEX 70%, para 1d10."
+    },
+    {
+        "Codigo": "2",
+        "Nome": "Ataque de Oportunidade",
+        "Descrição": "Sempre que um ser sair voluntariamente de um espaço adjacente ao seu, você pode gastar uma reação e 1 PE para fazer um ataque corpo a corpo contra ele."
+    },
+    {
+        "Codigo": "3",
+        "Nome": "Combater com Duas Armas",
+        "Descrição": "Se estiver usando duas armas (e pelo menos uma for leve) e fizer a ação agredir, você pode fazer dois ataques, um com cada arma. Se fizer isso, sofre –O em todos os testes de ataque até o seu próximo turno. Pré-requisitos: Agi 3, treinado em Luta ou Pontaria."
+    },
+    {
+        "Codigo": "4",
+        "Nome": "Combate Defensivo",
+        "Descrição": "Quando usa a ação agredir, você pode combater defensivamente. Se fizer isso, até seu próximo turno, sofre –O em todos os testes de ataque, mas recebe +5 na Defesa. Pré-requisito: Int 2."
+    },
+    {
+        "Codigo": "5",
+        "Nome": "Golpe Demolidor",
+        "Descrição": "Quando usa a manobra quebrar ou ataca um objeto, você pode gastar 1 PE para causar dois dados de dano extra do mesmo tipo de sua arma. Pré-requisitos: For 2, treinado em Luta."
+    },
+    {
+        "Codigo": "6",
+        "Nome": "Golpe Pesado",
+        "Descrição": "O dano de suas armas corpo a corpo aumenta em mais um dado do mesmo tipo."
+    },
+    {
+        "Codigo": "7",
+        "Nome": "Incansável",
+        "Descrição": "Uma vez por cena, você pode gastar 2 PE para fazer uma ação de investigação adicional, mas deve usar Força ou Agilidade como atributo-base do teste."
+    },
+    {
+        "Codigo": "8",
+        "Nome": "Presteza Atlética",
+        "Descrição": "Quando faz um teste de facilitar a investigação, você pode gastar 1 PE para usar Força ou Agilidade no lugar do atributo-base da perícia. Se passar no teste, o próximo aliado que usar seu bônus também recebe +O no teste."
+    },
+    {
+        "Codigo": "9",
+        "Nome": "Proteção Pesada",
+        "Descrição": "Você recebe proficiência com Proteções Pesadas. Pré-requisito: NEX 30%."
+    },
+    {
+        "Codigo": "10",
+        "Nome": "Reflexos Defensivos",
+        "Descrição": "Você recebe +2 em Defesa e em testes de resistência. Pré-requisitos: Agi 2."
+    },
+    {
+        "Codigo": "11",
+        "Nome": "Saque Rápido",
+        "Descrição": "Você pode sacar ou guardar itens como uma ação livre (em vez de ação de movimento). Além disso, caso esteja usando a regra opcional de contagem de munição, uma vez por rodada pode recarregar uma arma de disparo como uma ação livre. Pré-requisito: treinado em Iniciativa."
+    },
+    {
+        "Codigo": "12",
+        "Nome": "Segurar o Gatilho",
+        "Descrição": "Sempre que acerta um ataque com uma arma de fogo, pode fazer outro ataque com a mesma arma contra o mesmo alvo, pagando 2 PE por cada ataque já realizado no turno. Ou seja, pode fazer o primeiro ataque extra gastando 2 PE e, se acertar, pode fazer um segundo ataque extra gastando mais 4 PE e assim por diante, até errar um ataque ou atingir o limite de seus PE por rodada. Pré-requisito: NEX 60%."
+    },
+    {
+        "Codigo": "13",
+        "Nome": "Sentido Tático",
+        "Descrição": "Você pode gastar uma ação de movimento e 2 PE para analisar o ambiente. Se fizer isso, recebe um bônus em Defesa e em testes de resistência igual ao seu Intelecto até o final da cena. Pré-requisitos: Int 2, treinado em Percepção e Tática."
+    },
+    {
+        "Codigo": "14",
+        "Nome": "Tanque de Guerra",
+        "Descrição": "Se estiver usando uma proteção pesada, a Defesa e a resistência a dano que ela fornece aumentam em +2. Pré-requisito: Proteção Pesada."
+    },
+    {
+        "Codigo": "15",
+        "Nome": "Tiro Certeiro",
+        "Descrição": "Se estiver usando uma arma de disparo, você soma sua Agilidade nas rolagens de dano e ignora a penalidade contra alvos envolvidos em combate corpo a corpo (mesmo se não usar a ação mirar). Pré-requisito: treinado em Pontaria."
+    },
+    {
+        "Codigo": "16",
+        "Nome": "Tiro de Cobertura",
+        "Descrição": "Você pode gastar uma ação padrão e 1 PE para disparar uma arma de fogo na direção de um personagem no alcance da arma para forçá-lo a se proteger. Faça um teste de Pontaria contra a Vontade do alvo. Se vencer, até o início do seu próximo turno o alvo não pode sair do lugar onde está e sofre –5 em testes de ataque. A critério do mestre, o alvo recebe +5 no teste de Vontade se estiver em um lugar extremamente perigoso, como uma casa em chamas ou um barco afundando. Este é um efeito de medo."
+    },
+    {
+        "Codigo": "17",
+        "Nome": "Transcender",
+        "Descrição": "Escolha um poder paranormal. Você recebe o poder escolhido, mas não ganha Sanidade neste aumento de NEX. Você pode escolher este poder várias vezes."
+    },
+    {
+        "Codigo": "18",
+        "Nome": "Treinamento em Perícia",
+        "Descrição": "Escolha duas perícias. Você se torna treinado nessas perícias. A partir de NEX 35%, pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes."
+    }
+];
+
+PoderesEspecialista = [
+    {
+        "Codigo": "0",
+        "Nome": "Artista Marcial",
+        "Descrição": "Seus ataques desarmados causam 1d6 pontos de dano, podem causar dano letal e contam como armas ágeis. Em NEX 35%, o dano aumenta para 1d8 e, em NEX 70%, para 1d10."
+    },
+    {
+        "Codigo": "1",
+        "Nome": "Balística Avançada",
+        "Descrição": "Você recebe proficiência com armas táticas de fogo e +2 em rolagens de dano com essas armas."
+    },
+    {
+        "Codigo": "2",
+        "Nome": "Conhecimento Aplicado",
+        "Descrição": "Quando faz um teste de perícia (exceto Luta e Pontaria), você pode gastar 2 PE para mudar o atributo-base da perícia para Int. Pré-requisito: Int 2."
+    },
+    {
+        "Codigo": "3",
+        "Nome": "Hacker",
+        "Descrição": "Você recebe +5 em testes de Tecnologia para invadir sistemas e diminui o tempo necessário para hackear qualquer sistema para uma ação completa. Pré-requisito: treinado em Tecnologia."
+    },
+    {
+        "Codigo": "4",
+        "Nome": "Mãos Rápidas",
+        "Descrição": "Ao fazer um teste de Crime, você pode pagar 1 PE para fazê-lo como uma ação livre. Pré-requisitos: Agi 3, treinado em Crime."
+    },
+    {
+        "Codigo": "5",
+        "Nome": "Mochila de Utilidades",
+        "Descrição": "Um item a sua escolha (exceto armas) conta como uma categoria abaixo e ocupa 1 espaço a menos."
+    },
+    {
+        "Codigo": "6",
+        "Nome": "Movimento Tático",
+        "Descrição": "Você pode gastar 1 PE para ignorar a penalidade em deslocamento por terreno difícil e por escalar até o final do turno. Pré-requisito: treinado em Atletismo."
+    },
+    {
+        "Codigo": "7",
+        "Nome": "Na Trilha Certa",
+        "Descrição": "Sempre que tiver sucesso em um teste para procurar pistas, você pode gastar 1 PE para receber +O no próximo teste. Os custos e os bônus são cumulativos (se passar num segundo teste, pode pagar 2 PE para receber um total de +OO no próximo teste, e assim por diante)."
+    },
+    {
+        "Codigo": "8",
+        "Nome": "Nerd",
+        "Descrição": "Você é um repositório de conhecimento útil (e inútil). Uma vez por cena, pode gastar 2 PE para fazer um teste de Atualidades (DT 20). Se passar, recebe uma informação útil para essa cena (se for uma investigação, uma dica para uma pista; se for um combate, uma fraqueza de um inimigo, e assim por diante). A fonte da informação pode ser desde um livro antigo que você leu na biblioteca até um episódio de sua série de ficção favorita."
+    },
+    {
+        "Codigo": "9",
+        "Nome": "Ninja Urbano",
+        "Descrição": "Você recebe proficiência com armas táticas de ataque corpo a corpo e de disparo (exceto de fogo) +2 em rolagens de dano com essas armas."
+    },
+    {
+        "Codigo": "10",
+        "Nome": "Pensamento Ágil",
+        "Descrição": "Uma vez por rodada, durante uma cena de investigação, você pode gastar 2 PE para fazer uma ação de procurar pistas adicional."
+    },
+    {
+        "Codigo": "11",
+        "Nome": "Perito em Explosivos",
+        "Descrição": "Você soma seu Intelecto na DT para resistir aos seus explosivos e pode excluir dos efeitos da explosão um número de alvos igual ao seu valor de Intelecto."
+    },
+    {
+        "Codigo": "12",
+        "Nome": "Primeira Impressão",
+        "Descrição": "Você recebe +OO no primeiro teste de Diplomacia, Enganação, Intimidação ou Intuição que fizer em uma cena."
+    },
+    {
+        "Codigo": "13",
+        "Nome": "Transcender",
+        "Descrição": "Escolha um poder paranormal. Você recebe o poder escolhido, mas não ganha Sanidade neste aumento de NEX. Você pode escolher este poder várias vezes."
+    },
+    {
+        "Codigo": "14",
+        "Nome": "Treinamento em Perícia",
+        "Descrição": "Escolha duas perícias. Você se torna treinado nessas perícias. A partir de NEX 35%, pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes."
+    }
+];
+
+PoderesOcultista = [
+    {
+        "Codigo": "0",
+        "Nome": "Camuflar Ocultismo",
+        "Descrição": "Você pode gastar uma ação livre para esconder símbolos e sigilos que estejam desenhados ou gravados em objetos ou em sua pele, tornando-os invisíveis para outras pessoas além de você mesmo. Além disso, quando lança um ritual, pode gastar +2 PE para lançá-lo sem usar componentes ritualísticos e sem gesticular (o que permite conjurar um ritual com as mãos presas), usando apenas concentração. Outros seres só perceberão que você lançou um ritual se passarem num teste de Ocultismo (DT 25)."
+    },
+    {
+        "Codigo": "1",
+        "Nome": "Criar Selo",
+        "Descrição": "Você sabe fabricar selos paranormais de rituais que conheça. Fabricar um selo gasta uma ação de interlúdio e um número de PE iguais ao custo de conjurar o ritual. Você pode ter um número máximo de selos criados a qualquer momento igual à sua Presença."
+    },
+    {
+        "Codigo": "2",
+        "Nome": "Envolto em Mistério",
+        "Descrição": "Sua aparência e postura assombrosas o permitem manipular e assustar pessoas ignorantes ou supersticiosas. O mestre define o que exatamente você pode fazer e quem se encaixa nessa descrição. Como regra geral, você recebe +5 em Enganação e Intimidação contra pessoas não treinadas em Ocultismo."
+    },
+    {
+        "Codigo": "3",
+        "Nome": "Especialista em Elemento",
+        "Descrição": "Escolha um elemento. A DT para resistir aos seus rituais desse elemento aumenta em +2."
+    },
+    {
+        "Codigo": "4",
+        "Nome": "Ferramentas Paranormais",
+        "Descrição": "Você reduz a categoria de um item paranormal em I e pode ativar itens paranormais sem pagar seu custo em PE."
+    },
+    {
+        "Codigo": "5",
+        "Nome": "Fluxo de Poder",
+        "Descrição": "Você pode manter dois efeitos sustentados de rituais ativos simultaneamente com apenas uma ação livre, pagando o custo de cada efeito separadamente. Pré-requisito: NEX 60%."
+    },
+    {
+        "Codigo": "6",
+        "Nome": "Guiado pelo Paranormal",
+        "Descrição": "Uma vez por cena, você pode gastar 2 PE para fazer uma ação de investigação adicional."
+    },
+    {
+        "Codigo": "7",
+        "Nome": "Identificação Paranormal",
+        "Descrição": "Você recebe +10 em testes de Ocultismo para identificar criaturas, objetos ou rituais."
+    },
+    {
+        "Codigo": "8",
+        "Nome": "Improvisar Componentes",
+        "Descrição": "Uma vez por cena, você pode gastar uma ação completa para fazer um teste de Investigação (DT 15). Se passar, encontra objetos que podem servir como componentes ritualísticos de um elemento à sua escolha. O mestre define se é possível usar esse poder na cena atual."
+    },
+    {
+        "Codigo": "9",
+        "Nome": "Intuição Paranormal",
+        "Descrição": "Sempre que usa a ação facilitar investigação, você soma seu Intelecto ou Presença no teste (à sua escolha)."
+    },
+    {
+        "Codigo": "10",
+        "Nome": "Mestre em Elemento",
+        "Descrição": "Escolha um elemento. O custo para lançar rituais desse elemento diminui em –1 PE. Pré-requisitos: Especialista em Elemento no elemento escolhido, NEX 45%."
+    },
+    {
+        "Codigo": "11",
+        "Nome": "Ritual Potente",
+        "Descrição": "Você soma seu Intelecto nas rolagens de dano ou nos efeitos de cura de seus rituais. Pré-requisito: Int 2."
+    },
+    {
+        "Codigo": "12",
+        "Nome": "Ritual Predileto",
+        "Descrição": "Escolha um ritual que você conhece. Você reduz em –1 PE o custo do ritual. Essa redução se acumula com reduções fornecidas por outras fontes."
+    },
+    {
+        "Codigo": "13",
+        "Nome": "Tatuagem Ritualística",
+        "Descrição": "Símbolos marcados em sua pele reduzem em –1 PE o custo de rituais de alcance pessoal que têm você como alvo."
+    },
+    {
+        "Codigo": "14",
+        "Nome": "Transcender",
+        "Descrição": "Escolha um poder paranormal. Você recebe o poder escolhido, mas não ganha Sanidade neste aumento de NEX. Você pode escolher este poder várias vezes."
+    },
+    {
+        "Codigo": "15",
+        "Nome": "Treinamento em Perícia",
+        "Descrição": "Escolha duas perícias. Você se torna treinado nessas perícias. A partir de NEX 35%, pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes."
+    }
+];
+
+
+
+#Seleção de Origens
 while True:
     
     print("")
@@ -470,7 +921,7 @@ while True:
         print("")
         print("Origem selecionada: ", listaOrigens[origem - 1]["Nome"])
         print("")
-        print(f"Descrição: {origemEscolhida['Descrição']}")
+        print(textwrap.fill(f"Descrição: {origemEscolhida['Descrição']}", width=50))
 
         print("")
         print("Perícias:")
@@ -481,7 +932,7 @@ while True:
                 print(f"- {pericia}")
 
         print("\nHabilidade:")
-        print(origemEscolhida["Habilidade"])
+        print(textwrap.fill(origemEscolhida["Habilidade"], width= 50))
 
         confirmacao = input("\nDeseja confirmar essa origem? (S/N): ").upper()
 
