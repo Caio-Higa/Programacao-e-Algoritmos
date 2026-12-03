@@ -38,11 +38,12 @@ listaOrigens = [
         "Habilidade": "Técnica Medicinal: Sempre que cura um personagem, adiciona seu Intelecto ao total de PV curados."
     },
     {
-        "codigo": 2, 
+        "codigo": 2,
         "Nome": "Amigo dos Animais",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você possui uma ligação especial com animais e aprendeu a compreender melhor seus comportamentos e sentimentos.",
+        "Pericia_1": "Adestramento",
+        "Pericia_2": "Percepção",
+        "Habilidade": "Companheiro Animal: Você compreende as intenções e sentimentos dos animais e pode usar Adestramento para mudar suas atitudes. Possui um animal companheiro que funciona como aliado, concedendo +2 em uma perícia escolhida com aprovação do mestre. Em NEX 35%, ele também concede o bônus de um tipo de aliado; em NEX 70%, concede sua habilidade. Se o companheiro morrer, você perde 10 pontos permanentes de Sanidade e fica perturbado até o fim da cena."
     },
     {
         "codigo": 3,
@@ -61,11 +62,12 @@ listaOrigens = [
         "Habilidade": "Magnum Opus: Uma vez por missão, pode fazer um personagem envolvido em uma cena de interação reconhecer você. Recebe +5 em testes de Presença e perícias baseadas em Presença contra ele."
     },
     {
-        "codigo": 5, 
+        "codigo": 5,
         "Nome": "Astronauta",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você participou de atividades relacionadas à exploração espacial e aprendeu a lidar com situações extremas e com a responsabilidade pela segurança de outras pessoas.",
+        "Pericia_1": "Ciências",
+        "Pericia_2": "Fortitude",
+        "Habilidade": "Acostumado ao Extremo: Quando sofre dano de fogo, frio ou dano mental, pode gastar 1 PE para reduzir o dano em 5. Cada utilização adicional na mesma cena aumenta o custo em 1 PE."
     },
     {
         "codigo": 6,
@@ -84,32 +86,36 @@ listaOrigens = [
         "Habilidade": "Ingrediente Secreto: Em cenas de interlúdio, pode cozinhar um prato especial. Você e os membros do grupo que se alimentarem recebem os benefícios de dois pratos."
     },
     {
-        "codigo": 8, 
+        "codigo": 8,
         "Nome": "Chef do Outro Lado",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você descobriu um talento culinário incomum: preparar pratos utilizando ingredientes provenientes de criaturas do Outro Lado.",
+        "Pericia_1": "Ocultismo",
+        "Pericia_2": "Profissão (cozinheiro)",
+        "Habilidade": "Fome do Outro Lado: Pode utilizar partes de criaturas paranormais como ingredientes. No início de cada missão, pode solicitar ingredientes como itens de Categoria I que ocupam 0,5 espaço; também pode obtê-los de criaturas derrotadas, sendo que cada criatura Pequena ou maior fornece um ingrediente. Durante um interlúdio, pode gastar uma ação e um ingrediente para preparar um prato, fazendo um teste de Profissão (cozinheiro), com DT 15 mais um modificador determinado pelo mestre. Se passar, o prato concede RD 10 contra o tipo de dano do elemento da criatura utilizada. Se falhar, causa vulnerabilidade a esse tipo de dano. O efeito dura até o fim da próxima cena. Quem consumir o prato perde 1 ponto permanente de Sanidade."
     },
     {
-        "codigo": 9, 
+        "codigo": 9,
         "Nome": "Cientista Forense",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você trabalhava na coleta e análise de provas para investigações criminais, utilizando conhecimentos científicos ou médicos. Suas habilidades técnicas chamaram a atenção da Ordem.",
+        "Pericia_1": "Ciências",
+        "Pericia_2": "Investigação",
+        "Habilidade": "Investigação Científica: Uma vez por cena de investigação, pode gastar uma ação livre para procurar pistas utilizando Ciências no lugar da perícia normalmente exigida."
     },
     {
-        "codigo": 10, 
+        "codigo": 10,
         "Nome": "Colegial",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você era estudante do ensino médio e levava uma vida marcada pelos estudos, amizades e experiências da juventude, até encontrar o paranormal.",
+        "Pericia_1": "Atualidades",
+        "Pericia_2": "Tecnologia",
+        "Habilidade": "Poder da Amizade: Escolha um personagem para ser seu melhor amigo. Enquanto estiverem em alcance médio, puderem trocar olhares e seu amigo estiver vivo, você recebe +2 em todos os testes de perícia. Se ele morrer, seu total de PE é reduzido em 1 para cada 5% de NEX até o fim da missão. No início da próxima missão, pode escolher outro personagem como melhor amigo."
     },
     {
-        "codigo": 11, 
+        "codigo": 11,
         "Nome": "Cosplayer",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você é apaixonado por cosplay e dedica seu tempo à criação de fantasias, utilizando sua criatividade e habilidade artística para enfrentar desafios.",
+        "Pericia_1": "Artes",
+        "Pericia_2": "Vontade",
+        "Habilidade": "Não É Fantasia, É Cosplay!: Pode realizar testes de disfarce usando Artes no lugar de Enganação. Além disso, quando utiliza um cosplay relacionado à perícia testada, recebe +2 no teste."
     },
     {
         "codigo": 12,
@@ -136,18 +142,20 @@ listaOrigens = [
         "Habilidade": "Calejado: Recebe +1 PV para cada 5% de NEX."
     },
     {
-        "codigo": 15, 
+        "codigo": 15,
         "Nome": "Diplomata",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você trabalhava em uma área que exigia habilidades sociais e políticas, desenvolvendo contatos que agora utiliza para combater o paranormal.",
+        "Pericia_1": "Atualidades",
+        "Pericia_2": "Diplomacia",
+        "Habilidade": "Conexões: Recebe +2 em Diplomacia. Se puder entrar em contato com um NPC que tenha conhecimentos úteis, pode gastar 10 minutos e 2 PE para substituir, até o fim da cena, um teste de perícia relacionado ao conhecimento desse NPC por um teste de Diplomacia."
     },
     {
-        "codigo": 16, 
+        "codigo": 16,
         "Nome": "Dublê",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você trabalhava como dublê, realizando manobras arriscadas e atividades que exigiam coragem, habilidade e domínio do próprio corpo. Agora utiliza essas capacidades nas missões da Ordem.",
+        "Pericia_1": "Pilotagem",
+        "Pericia_2": "Reflexos",
+        "Habilidade": "Destemido: Recebe +5 em testes de perícia cuja falha tenha como consequência direta sofrer dano ou receber uma condição negativa."
     },
     {
         "codigo": 17,
@@ -157,7 +165,14 @@ listaOrigens = [
         "Pericia_2": "Tecnologia",
         "Habilidade": "Ferramentas Favoritas: Um item à sua escolha, exceto armas, conta como uma categoria abaixo."
     },
-    {"codigo": 18, "Nome": "Escritor"},
+    {
+        "codigo": 18,
+        "Nome": "Escritor",
+        "Descrição": "Você ganhava a vida criando histórias e mundos fictícios. Seu trabalho acabou se relacionando com o paranormal, levando ao seu recrutamento pela Ordem.",
+        "Pericia_1": "Artes",
+        "Pericia_2": "Atualidades",
+        "Habilidade": "Bagagem de Leitura: Uma vez por cena, pode gastar 2 PE para se tornar treinado em uma perícia à sua escolha até o fim da cena."
+    },
     {
         "codigo": 19,
         "Nome": "Executivo",
@@ -167,46 +182,52 @@ listaOrigens = [
         "Habilidade": "Processo Otimizado: Ao fazer um teste de perícia durante um teste estendido ou revisar documentos físicos ou digitais, pode gastar 2 PE para receber +5."
     },
     {
-        "codigo": 20, 
+        "codigo": 20,
         "Nome": "Explorador",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você gosta de história, geografia e exploração, tendo adquirido resistência física e experiência em situações adversas durante suas jornadas.",
+        "Pericia_1": "Fortitude",
+        "Pericia_2": "Sobrevivência",
+        "Habilidade": "Manual do Sobrevivente: Quando faz um teste para resistir a armadilhas, clima, doenças, fome, sede, fumaça, sono, sufocamento ou veneno, inclusive de fontes paranormais, pode gastar 2 PE para receber +5. Além disso, em cenas de interlúdio, considera condições de sono precárias como normais."
     },
     {
-        "codigo": 21, 
+        "codigo": 21,
         "Nome": "Experimento",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você foi submetido a um experimento físico, voluntariamente ou não, que provocou alterações permanentes em seu corpo e concedeu capacidades extraordinárias.",
+        "Pericia_1": "Atletismo",
+        "Pericia_2": "Fortitude",
+        "Habilidade": "Mutação: Recebe resistência a dano 2 e +2 em uma perícia originalmente baseada em Força, Agilidade ou Vigor, à sua escolha. Entretanto, sofre -2 em Diplomacia."
     },
     {
-        "codigo": 22, 
+        "codigo": 22,
         "Nome": "Fanático por Criaturas",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você se dedica a pesquisar criaturas misteriosas, investigando rumores, registros e possíveis evidências de sua existência.",
+        "Pericia_1": "Investigação",
+        "Pericia_2": "Ocultismo",
+        "Habilidade": "Conhecimento Oculto: Pode realizar testes de Ocultismo para identificar criaturas a partir de imagens, rastros ou outras pistas. Se passar, descobre suas características, mas não sua identidade ou tipo específico. Além disso, quando passa em um teste de Ocultismo para identificar uma criatura, recebe +2 em todos os testes contra ela até o fim da missão."
     },
     {
-        "codigo": 23, 
+        "codigo": 23,
         "Nome": "Fotógrafo",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você é um artista visual que utiliza câmeras para registrar momentos, observar o mundo e contar histórias por meio de imagens.",
+        "Pericia_1": "Artes",
+        "Pericia_2": "Percepção",
+        "Habilidade": "Através da Lente: Quando faz um teste de Investigação ou Percepção para adquirir pistas utilizando uma câmera ou analisando fotografias, pode gastar 2 PE para receber +5 no teste. Enquanto se desloca olhando através de uma lente, seu deslocamento é reduzido à metade."
     },
     {
-        "codigo": 24, 
+        "codigo": 24,
         "Nome": "Gaudério Abutre",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você fez parte do motoclube Gaudérios Abutres e continua seguindo seu lema de lealdade e proteção aos companheiros, mesmo após se afastar do grupo.",
+        "Pericia_1": "Luta",
+        "Pericia_2": "Pilotagem",
+        "Habilidade": "Fraternidade Gaudéria: Uma vez por rodada, quando um aliado adjacente for alvo de um ataque ou efeito, pode gastar 1 PE para trocar de lugar com ele e receber o efeito. No próximo turno, recebe +2 em testes de ataque contra o agressor."
     },
     {
-        "codigo": 25, 
+        "codigo": 25,
         "Nome": "Ginasta",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você dedicou grande parte da vida à ginástica e ao treinamento de acrobacias, desenvolvendo disciplina, técnica e domínio corporal para enfrentar situações perigosas.",
+        "Pericia_1": "Acrobacia",
+        "Pericia_2": "Reflexos",
+        "Habilidade": "Mobilidade Acrobática: Recebe +2 na Defesa e aumenta seu deslocamento em 3 metros."
     },
     {
         "codigo": 26,
@@ -217,32 +238,36 @@ listaOrigens = [
         "Habilidade": "Faro para Pistas: Uma vez por cena, quando fizer um teste para procurar pistas, pode gastar 1 PE para receber +5."
     },
     {
-        "codigo": 27, 
+        "codigo": 27,
         "Nome": "Inventor Paranormal",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você é uma pessoa criativa e curiosa que utiliza conhecimentos científicos e fenômenos paranormais para desenvolver invenções incomuns.",
+        "Pericia_1": "Profissão (engenheiro)",
+        "Pericia_2": "Vontade",
+        "Habilidade": "Invenção Paranormal: Escolha um ritual de 1º círculo. Você possui um invento paranormal, um item de Categoria 0 que ocupa 1 espaço e permite executar esse ritual. Para ativá-lo, gaste uma ação e faça um teste de Profissão (engenheiro) com DT 15 +5 para cada ativação na mesma cena. Se passar, o invento executa o ritual em sua forma básica sem gastar PE. Se falhar, ele enguiça. Pode consertá-lo gastando uma ação de interlúdio."
     },
     {
-        "codigo": 28, 
+        "codigo": 28,
         "Nome": "Jornalista",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você investigava notícias e acontecimentos para jornais, televisão ou plataformas digitais. Sua busca pela verdade acabou levando você a descobrir o paranormal e se juntar à Ordem.",
+        "Pericia_1": "Atualidades",
+        "Pericia_2": "Investigação",
+        "Habilidade": "Fontes Confiáveis: Uma vez por sessão, pode gastar 1 PE para contatar suas fontes. Pode repetir um teste realizado para encontrar uma pista, recebendo +5 no novo teste, ou obter outra informação relevante, a critério do mestre."
     },
     {
-        "codigo": 29, 
+        "codigo": 29,
         "Nome": "Jovem Místico",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você possui uma conexão profunda com sua espiritualidade, suas crenças ou o universo, o que tornou sua percepção do mundo diferente e favoreceu seu contato com o paranormal.",
+        "Pericia_1": "Ocultismo",
+        "Pericia_2": "Religião",
+        "Habilidade": "A Culpa é das Estrelas: Escolha um número da sorte entre 1 e 6. No início de cada cena, pode gastar 1 PE e rolar 1d6. Se o resultado corresponder ao número escolhido, recebe +2 em testes de perícia até o fim da cena. Caso contrário, na próxima utilização, pode escolher mais um número da sorte. Quando obtém um resultado correspondente a um dos números escolhidos, volta a ter apenas um número da sorte."
     },
     {
-        "codigo": 30, 
+        "codigo": 30,
         "Nome": "Legista do Turno da Noite",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você trabalhava em um necrotério e, durante suas atividades noturnas, percebeu acontecimentos que revelaram que a morte nem sempre representa o fim.",
+        "Pericia_1": "Ciências",
+        "Pericia_2": "Medicina",
+        "Habilidade": "Luto Habitual: Sofre apenas metade do dano mental ao presenciar situações relacionadas à rotina de um legista, a critério do mestre. Além disso, quando faz um teste de Medicina para primeiros socorros ou necropsia, pode gastar 2 PE para receber +5."
     },
     {
         "codigo": 31,
@@ -261,11 +286,12 @@ listaOrigens = [
         "Habilidade": "Patrocinador da Ordem: Seu limite de crédito é sempre considerado um acima do atual."
     },
     {
-        "codigo": 33, 
+        "codigo": 33,
         "Nome": "Mateiro",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você conhece regiões rurais e selvagens, seja por trabalhar como guia, biólogo de campo ou por ter grande interesse pela vida selvagem.",
+        "Pericia_1": "Percepção",
+        "Pericia_2": "Sobrevivência",
+        "Habilidade": "Mapa Celeste: Desde que consiga enxergar o céu, sabe identificar os pontos cardeais e consegue retornar a qualquer lugar que já tenha visitado. Quando faz um teste de Sobrevivência, pode gastar 2 PE para rolar novamente e escolher o melhor resultado. Além disso, em cenas de interlúdio, considera condições de sono precárias como normais."
     },
     {
         "codigo": 34,
@@ -276,11 +302,12 @@ listaOrigens = [
         "Habilidade": "Posição de Combate: No primeiro turno de cada cena de ação, pode gastar 2 PE para receber uma ação de movimento adicional."
     },
     {
-        "codigo": 35, 
+        "codigo": 35,
         "Nome": "Mergulhador",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você é um aventureiro subaquático, profissional ou amador, acostumado a explorar ambientes e mistérios nas profundezas.",
+        "Pericia_1": "Atletismo",
+        "Pericia_2": "Fortitude",
+        "Habilidade": "Fôlego de Nadador: Recebe +5 PV e consegue prender a respiração por um número de rodadas igual ao dobro de seu Vigor. Além disso, quando passa em um teste de Atletismo para natação, avança seu deslocamento normal em vez de apenas metade."
     },
     {
         "codigo": 36,
@@ -291,18 +318,20 @@ listaOrigens = [
         "Habilidade": "Para Bellum: Recebe +2 em rolagens de dano com armas de fogo."
     },
     {
-        "codigo": 37, 
+        "codigo": 37,
         "Nome": "Motorista",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você trabalhava transportando pessoas ou cargas, seja como caminhoneiro, motorista de aplicativo, piloto ou outro profissional da direção.",
+        "Pericia_1": "Pilotagem",
+        "Pericia_2": "Reflexos",
+        "Habilidade": "Mãos no Volante: Não sofre penalidades em testes de ataque por estar em um veículo em movimento. Quando está dirigindo e precisa fazer um teste de Pilotagem ou de resistência, pode gastar 2 PE para receber +5."
     },
     {
-        "codigo": 38, 
+        "codigo": 38,
         "Nome": "Nerd Entusiasta",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você dedica grande parte de seu tempo a assuntos como videogames, RPG de mesa, ficção científica e outros temas de interesse pessoal.",
+        "Pericia_1": "Ciências",
+        "Pericia_2": "Tecnologia",
+        "Habilidade": "O Inteligentão: O bônus recebido ao utilizar a ação de interlúdio aumenta em um dado, passando de +1d6 para +2d6."
     },
     {
         "codigo": 39,
@@ -321,25 +350,28 @@ listaOrigens = [
         "Habilidade": "Patrulha: Recebe +2 em Defesa."
     },
     {
-        "codigo": 41, 
+        "codigo": 41,
         "Nome": "Professor",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você lecionava em uma escola ou universidade, compartilhando conhecimentos e ensinando diferentes disciplinas. Seu contato com pessoas e áreas do conhecimento acabou aproximando você do paranormal.",
+        "Pericia_1": "Ciências",
+        "Pericia_2": "Intuição",
+        "Habilidade": "Aula de Campo: Uma vez por cena, pode gastar uma ação padrão e 2 PE para conceder +1 em um atributo de outro personagem em alcance curto até o fim da cena."
     },
     {
-        "codigo": 42, 
+        "codigo": 42,
         "Nome": "Profetizado",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você possui uma premonição sobre como será sua própria morte, recebida por meio de sonhos, pensamentos ou visões. Essa previsão influencia sua forma de enfrentar o perigo.",
+        "Pericia_1": "Vontade",
+        "Pericia_2": "Uma perícia relacionada à premonição",
+        "Habilidade": "Luta ou Fuga: Recebe +2 em Vontade. Quando surge uma referência relacionada à sua premonição, recebe uma descarga de adrenalina e ganha +2 PE temporários, que duram até o fim da cena."
     },
     {
-        "codigo": 43, 
+        "codigo": 43,
         "Nome": "Psicólogo",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você estudou e trabalhou com a saúde mental humana, descobrindo que algumas aflições possuem origens relacionadas ao paranormal.",
+        "Pericia_1": "Intuição",
+        "Pericia_2": "Profissão (psicólogo)",
+        "Habilidade": "Terapia: Pode utilizar Profissão (psicólogo) no lugar de Diplomacia. Uma vez por rodada, quando você ou um aliado em alcance curto falha em um teste de resistência contra um efeito que causa dano mental, pode gastar 2 PE e fazer um teste de Profissão (psicólogo), utilizando o resultado no lugar do teste de resistência falho."
     },
     {
         "codigo": 44,
@@ -350,18 +382,20 @@ listaOrigens = [
         "Habilidade": "Acalentar: Recebe +5 em testes de Religião para acalmar. Quando acalma uma pessoa, ela recupera Sanidade igual a 1d6 + sua Presença."
     },
     {
-        "codigo": 45, 
+        "codigo": 45,
         "Nome": "Repórter Investigativo",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Você investiga acontecimentos, entrevista pessoas e analisa informações em busca de histórias e verdades escondidas.",
+        "Pericia_1": "Atualidades",
+        "Pericia_2": "Investigação",
+        "Habilidade": "Encontrar a Verdade: Pode usar Investigação no lugar de Diplomacia em testes para persuadir e mudar atitudes. Além disso, quando faz um teste de Investigação, pode gastar 2 PE para receber +3."
     },
     {
-        "codigo": 46, 
+        "codigo": 46,
         "Nome": "Revoltado",
-        "Pericia_1" : "",
-        "Pericia_2" : "",
-        "Habilidade": ""
+        "Descrição": "Alguma experiência marcante durante sua juventude despertou sua rebeldia e independência. Você aprendeu a depender de si mesmo e agora luta para impedir que outras pessoas passem por situações semelhantes.",
+        "Pericia_1": "Furtividade",
+        "Pericia_2": "Vontade",
+        "Habilidade": "Antes Só: Recebe +1 na Defesa, em testes de perícia e no limite de PE por turno enquanto não houver aliados em alcance curto."
     },
     {
         "codigo": 47,
